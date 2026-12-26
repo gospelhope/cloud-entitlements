@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Entitlements | Tenant console</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/console.js" defer></script>
+</head>
+<body>
+  <header><strong>cloud-entitlements</strong><a href="/docs">API reference ↗</a></header>
+  <main>
+    <h1>Tenant console</h1>
+    <p class="muted">Inspect subscription access, reserve usage, and replay an event without charging it twice.</p>
+    <form id="connect" class="connect">
+      <label for="token">Tenant API key</label>
+      <div class="inline"><input id="token" type="password" autocomplete="off" required placeholder="Key from the local CLI"><button>Connect</button><button type="button" id="disconnect" class="secondary">Disconnect</button></div>
+    </form>
+    <p id="notice" role="status" aria-live="polite">Enter a tenant key to get started.</p>
+    <section id="workspace" hidden>
+      <div class="section-head"><div><h2 id="tenant"></h2><p id="period" class="muted"></p></div><button id="refresh" class="secondary">Refresh</button></div>
+      <div id="features" class="features"></div>
+      <div class="columns">
+        <section class="panel"><h2>Evaluate or reserve usage</h2>
+          <form id="event-form">
+            <label for="feature">Feature</label>
+            <select id="feature"><option value="api_requests">API requests</option><option value="export_rows">Export rows</option></select>
+            <label for="units">Units</label>
+            <input id="units" type="number" min="1" step="1" max="1000000" value="1" required>
+            <label for="key">Event key</label>
+            <div class="inline"><input id="key" maxlength="128" pattern="[A-Za-z0-9._:\-]+" required><button id="new-key" class="secondary" type="button">New</button></div>
+            <p class="muted small">Keep the same key to test an identical retry. Generate a new key for a new event.</p>
+            <div class="inline"><button type="submit" value="check" class="secondary">Check access</button><button type="submit" value="consume">Reserve usage</button></div>
+          </form>
+        </section>
+        <section class="panel"><h2>Decision</h2><p class="muted small" id="decision-status">No request yet.</p><pre id="decision"></pre></section>
+      </div>
+      <section class="panel audit"><h2>Recent usage decisions</h2><div class="table-wrap"><table><thead><tr><th>Event key</th><th>Feature</th><th>Units</th><th>Outcome</th><th>Time (UTC)</th></tr></thead><tbody id="audit"></tbody></table></div><p id="empty-audit" class="muted">No events recorded.</p></section>
+    </section>
+  </main>
+</body>
+</html>
